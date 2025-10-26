@@ -1,6 +1,7 @@
  TEAM:01 
 
 <h3> Need statement: Automatic Bubble Blowing Machine</h3>
+3.1 QUESTION AND ANSWER
 <table border="1" cellpadding="5">
   <tr>
     <th>Question</th>
@@ -136,7 +137,7 @@
     <td></td>
   </tr>
 </table>
-<h3>Basic Survey and Requirements</h3>
+<h3>3.2Basic Survey and Requirements</h3>
 <table border="1" cellpadding="5">
   <tr>
     <th>Observation</th>
@@ -164,7 +165,7 @@
   </tr>
 </table>
 
-<h3>Identified Objectives</h3>
+<h3>3.3Identified Clients Objectives</h3>
 <ul>
   <li>Machine should be automatic</li>
   <li>Machine should be portable</li>
@@ -173,7 +174,7 @@
 </ul>
 <h3>Problem Definitions (version:01)</h3>
 <li>Build an automatic bubble blowing machine that is portable, blows different sizes of bubbles, and can be used outdoors.</li>
-<h3>Identified Constraints</h3>
+<h3>3.4Identified clients Constraints</h3>
 <ul>
   <li>Machine should be lightweight</li>
   <li>Dimensions: 1.5 cubic feet</li>
@@ -184,7 +185,7 @@
 </ul>
 <h3>Problem Definitions (version:02)</h3>
 <li>Build an automatic bubble blowing machine that should weigh less than 2 kg, occupy no more than 1.5 cubic feet, be made of plastic, acrylic, and 3D-printed parts, powered by USB, and cost within 4000.</li>
-<h3>Identified Functions</h3>
+<h3>3.5Identified clients Functions</h3>
 <ul>
   <li>Sensing the person and music</li>
   <li>Dispense bubbles in various directions</li>
