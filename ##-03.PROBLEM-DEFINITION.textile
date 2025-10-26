@@ -104,13 +104,13 @@
   <tr>
     <td>What kind of bubble solution is needed?</td>
     <td>Water and dish soap</td>
-    <td></td>
+    <td>Yes</td>
     <td></td>
     <td></td>
   </tr>
   <tr>
     <td>Should It Be Easy To Use?</td>
-    <td>yes</td>
+    <td>Yes</td>
     <td></td>
     <td></td>
     <td></td>
