@@ -109,8 +109,8 @@
     <td></td>
   </tr>
   <tr>
-    <td>How do you assemble?</td>
-    <td>3D printed parts, simple motors</td>
+    <td>Should It Be Easy To Use?</td>
+    <td>yes</td>
     <td></td>
     <td></td>
     <td></td>
