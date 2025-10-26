@@ -171,6 +171,7 @@
   <li>Machine should be portable</li>
   <li>Machine should blow different sizes of bubbles</li>
   <li>Machine should also be usable outdoors</li>
+  <li>Machine Should Be Easy To USe</li>
 </ul>
 <h3>Problem Definitions (version:01)</h3>
 <li>Build an automatic bubble blowing machine that is portable, blows different sizes of bubbles, and can be used outdoors.</li>
