@@ -1,1 +1,202 @@
-# Build An Automatic Bubble Blowing Machine That is Portable ,Should Blow The Different Size of the Bubble . The Machine Should Also be used Outdoor .The Machine Should Include the Following Constraints . The  Machine Should weigh less than 2kg, its Dimensions Are Restricted to 1.5 Cubic Feet, The Machine Should Be made By  Using Acrylic And 3D-Printed parts ,The Machine is Powered Using an USB  , The Cost Of The Machine Should Not Increase 4000. The Machine Should Include the following Functions .The Machine Should sense a person and music to blow the bubbles accordingly , The Machine Should Dispense The Bubbles In Various Direction ,The Machine Should Hold The Liquid In Machine Itself ,And The Machine Should Give Indication that The Liquid Is Low.
+ TEAM:01 
+
+<h3> Need statement: Automatic Bubble Blowing Machine</h3>
+<table border="1" cellpadding="5">
+  <tr>
+    <th>Question</th>
+    <th>Answer</th>
+    <th>Objective</th>
+    <th>Function</th>
+    <th>Constraint</th>
+  </tr>
+  <tr>
+    <td>Should the machine be automatic or manual?</td>
+    <td>It should be automatic</td>
+    <td>Yes</td>
+    <td>Yes</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Machine should be fixed or portable?</td>
+    <td>It should be portable</td>
+    <td>Yes</td>
+    <td></td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>What should be the maximum weight of machine?</td>
+    <td>Less than 2 Kgs</td>
+    <td></td>
+    <td></td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>What should the size of machine be?</td>
+    <td>Dimensions 1.5ft, 1.5ft, 1.5ft</td>
+    <td></td>
+    <td></td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>Should the machine dispense different size of the bubble?</td>
+    <td>Yes</td>
+    <td>Yes</td>
+    <td>Yes</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>What material should be used to make the machine?</td>
+    <td>Plastic, Acrylic</td>
+    <td></td>
+    <td></td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>What power source is used?</td>
+    <td>USB power</td>
+    <td></td>
+    <td></td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>Can this machine be used outdoors?</td>
+    <td>Yes</td>
+    <td>Yes</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>What are the features expected?</td>
+    <td>Senses the person, and sense the music</td>
+    <td></td>
+    <td>Yes</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Should the machine blow the bubble?</td>
+    <td>Yes it should</td>
+    <td></td>
+    <td>Yes</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Dispense the bubbles in various directions?</td>
+    <td>Yes it must</td>
+    <td></td>
+    <td>Yes</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>What is the budget for the project?</td>
+    <td>Below 4000</td>
+    <td></td>
+    <td></td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>Which microcontroller should be used?</td>
+    <td>ESP-32</td>
+    <td></td>
+    <td></td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>What kind of bubble solution is needed?</td>
+    <td>Water and dish soap</td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>How do you assemble?</td>
+    <td>3D printed parts, simple motors</td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Should it blow bubble continuously?</td>
+    <td>Yes</td>
+    <td></td>
+    <td>Yes</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Should it hold the liquid in machine itself?</td>
+    <td>Yes</td>
+    <td></td>
+    <td>Yes</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Should it give indication that the liquid level is low?</td>
+    <td>Yes, it should show some indication</td>
+    <td></td>
+    <td>Yes</td>
+    <td></td>
+  </tr>
+</table>
+<h3>Basic Survey and Requirements</h3>
+<table border="1" cellpadding="5">
+  <tr>
+    <th>Observation</th>
+    <th>Requirement</th>
+  </tr>
+  <tr>
+    <td>Weight of machine</td>
+    <td>It should be easy to carry and transportable</td>
+  </tr>
+  <tr>
+    <td>Cost</td>
+    <td>Machine should be built with minimum budget</td>
+  </tr>
+  <tr>
+    <td>Material used</td>
+    <td>Materials used must be nontoxic and lightweight</td>
+  </tr>
+  <tr>
+    <td>Number of operations</td>
+    <td>The machine should work fine for at least 8 to 10 attempts</td>
+  </tr>
+  <tr>
+    <td>Indicator system</td>
+    <td>LED to show power ON/OFF or low solution level</td>
+  </tr>
+</table>
+
+<h3>Identified Objectives</h3>
+<ul>
+  <li>Machine should be automatic</li>
+  <li>Machine should be portable</li>
+  <li>Machine should blow different sizes of bubbles</li>
+  <li>Machine should also be usable outdoors</li>
+</ul>
+<h3>Problem Definitions (version:01)</h3>
+<li>Build an automatic bubble blowing machine that is portable, blows different sizes of bubbles, and can be used outdoors.</li>
+<h3>Identified Constraints</h3>
+<ul>
+  <li>Machine should be lightweight</li>
+  <li>Dimensions: 1.5 cubic feet</li>
+  <li>Material: Plastic, Acrylic, 3D-printed parts</li>
+  <li>Should work on USB power</li>
+  <li>Controller: ESP-32</li>
+  <li>Cost should not exceed 4000</li>
+</ul>
+<h3>Problem Definitions (version:02)</h3>
+<li>Build an automatic bubble blowing machine that should weigh less than 2 kg, occupy no more than 1.5 cubic feet, be made of plastic, acrylic, and 3D-printed parts, powered by USB, and cost within 4000.</li>
+<h3>Identified Functions</h3>
+<ul>
+  <li>Sensing the person and music</li>
+  <li>Dispense bubbles in various directions</li>
+  <li>Blow bubbles continuously</li>
+  <li>Hold the liquid in the machine itself</li>
+  <li>Give indication that the liquid is low</li>
+</ul>
+<h3>Problem Definitions (version:03)</h3>
+  <li>Build an automatic bubble blowing machine that senses the person and music, dispenses bubbles in various directions, blows bubbles continuously, holds the liquid in itself, and gives indication when liquid is low.</li>
+<h3>Problem Definitions:-</h3>
+<li>Build An Automatic Bubble Blowing Machine That is Portable ,Should Blow The Different Size of the Bubble . The Machine Should Also be used Outdoor .The Machine Should Include the 
+Following Constraints . The Machine Should weigh less than 2kg, its Dimensions Are Restricted to 1.5 Cubic Feet, The Machine Should Be made By Using Acrylic And 3D-
+Printed parts, The Machine is Powered Using an USB , The Cost Of The Machine Should Not Increase 4000. The Machine Should Include the following Functions .The 
+Machine Should sense a person and music to blow the bubbles accordingly , The Machine Should Dispense The Bubbles In Various Direction ,The Machine Should Hold 
+The Liquid In Machine Itself ,And The Machine Should Give Indication that The Liquid Is Low </li>
