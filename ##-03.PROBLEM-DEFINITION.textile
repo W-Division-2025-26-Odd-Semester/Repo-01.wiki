@@ -76,8 +76,8 @@
   <tr>
     <td>Should the machine blow the bubble?</td>
     <td>Yes it should</td>
-    <td></td>
     <td>Yes</td>
+    <td></td>
     <td></td>
   </tr>
   <tr>
