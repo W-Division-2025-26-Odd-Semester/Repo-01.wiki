@@ -111,7 +111,7 @@
   <tr>
     <td>Should It Be Easy To Use?</td>
     <td>Yes</td>
-    <td></td>
+    <td>YEs</td>
     <td></td>
     <td></td>
   </tr>
