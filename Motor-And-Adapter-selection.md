@@ -136,3 +136,26 @@ Recommended Adapter:
 ---
 
 # End of Computation Sheet
+
+
+# BILL OF MATERIALS – AUTOMATIC BUBBLE BLOWING MACHINE (SPECIFICATION STYLE)
+
+| Sl.No | Part Name | Specifications | Qty |
+|-------|-----------|----------------|-----|
+| 1 | ESP32 DevKit V1 | Operating voltage: 3.3V • Clock speed: 80~240 MHz • Flash memory: 4 MB• SRam 520 KB • WiFi:802.11 b/g/n  + Bluetooth • USB powered | 1 |
+| 2 | 2-Channel Relay Module (5V) | Coil voltage: 5V • Trigger current: 20 mA • Max load: 10A at 250VAC / 10A at 30VDC  | 2 |
+| 3 | DC Gear Motor – Fan/Blower | Rated voltage: 12V • Speed: 200–300 RPM • Shaft diameter: 5 mm • Torque: >1 kg·cm • Current: 300–600 mA | 1 |
+| 4 | DC Gear Motor – Wand Rotation | Rated voltage: 12V • Speed: 10–60 RPM • Shaft diameter: 6 mm • Torque: >2 kg·cm • Current: 300–700 mA | 1 |
+| 5 | Sound Sensor (KY-038 / LM393) | Supply voltage: 3.3–5V • Digital + Analog output • Sensitivity adjustable • Microphone diameter: 9.7 mm | 1 |
+| 6 | PIR Motion Sensor (HC-SR501) | Supply voltage: 5V • Detection range: 3–7 m • Delay time: 0.3–200 s adjustable • Output: HIGH/LOW digital | 1 |
+| 7 | Breadboard | 830 tie points • ABS body • Power rails included | 1 |
+| 8 | Jumper Wires | Male–Male • 20 cm length • PVC insulation | 20–40 |
+| 9 | Power Adapter | 12V DC • 2A output • Barrel jack connector | 1 |
+| 10 | Motor Wires | Copper core • 1–2 mm thickness • For 12V load connection | As required |
+| 11 | Custom Bubble Wand | Acrylic/Plastic • Diameter as per design • Mounted on rotating shaft | 1 |
+| 12 | Gear Set (Custom) | Wand gear diameter: as per design • Motor pinion: small gear • Material: PLA/Acrylic | 1 set |
+| 13 | Fan Blade / Blower Impeller | Diameter: 5–7 cm • Fits 5 mm motor shaft | 1 |
+| 14 | Bubble Solution Container | Acrylic/Plastic • Capacity: 200–300 ml • Leak-proof | 1 |
+| 15 | LED Indicator (Optional) | 5 mm LED • Forward voltage: 2–3V • Forward current: 20 mA | 1–2 |
+| 16 | LED Resistor (Optional) | 220Ω–330Ω • ¼ Watt | 1–2 |
+
