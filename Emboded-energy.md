@@ -1,308 +1,266 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Embodied Energy Calculator - Bubble Blowing Machine</title>
-  <style>
-    body{font-family:Arial, sans-serif; margin:20px; line-height:1.4;}
-    h1{margin-bottom:5px;}
-    .note{color:#444; font-size:14px;}
-    table{width:100%; border-collapse:collapse; margin-top:15px;}
-    th, td{border:1px solid #ccc; padding:8px; text-align:left; font-size:14px;}
-    th{background:#f2f2f2;}
-    input{width:90px; padding:4px;}
-    .section{margin-top:20px; padding:12px; border:1px solid #ddd; border-radius:8px;}
-    .totalBox{margin-top:18px; font-size:18px; font-weight:bold; padding:12px; background:#f9f9f9; border:1px solid #ccc; border-radius:8px;}
-    .btn{padding:10px 14px; border:none; background:#333; color:white; border-radius:6px; cursor:pointer;}
-    .btn:hover{background:#000;}
-    .small{font-size:13px; color:#555;}
-  </style>
-</head>
-<body>
+"""
+Embodied Energy Calculation — Automatic Bubble Blowing Machine
+Author: Srujan (Engineering Exploration)
+Units:
+- Length: meters (m)
+- Mass: kg
+- Energy: MJ
+"""
 
-<h1>Embodied Energy Calculator</h1>
-<div class="note">
-  Project: <b>Automatic Bubble Blowing Machine</b> <br/>
-  Units: Length in <b>m</b>, Thickness in <b>m</b>, Mass in <b>kg</b>, Energy in <b>MJ</b>
-</div>
+import math
 
-<div class="section">
-  <h2>Material Constants (Editable)</h2>
-  <table>
-    <tr><th>Material</th><th>Density (kg/m³)</th><th>Embodied Energy (MJ/kg)</th></tr>
-    <tr>
-      <td>Acrylic (PMMA)</td>
-      <td><input id="rhoAcrylic" value="1180"></td>
-      <td><input id="eeAcrylic" value="100"></td>
-    </tr>
-    <tr>
-      <td>Steel</td>
-      <td><input id="rhoSteel" value="7850"></td>
-      <td><input id="eeSteel" value="25"></td>
-    </tr>
-    <tr>
-      <td>Foam Board</td>
-      <td><input id="rhoFoam" value="250"></td>
-      <td><input id="eeFoam" value="90"></td>
-    </tr>
-    <tr>
-      <td>PLA</td>
-      <td><input id="rhoPLA" value="1250"></td>
-      <td><input id="eePLA" value="55"></td>
-    </tr>
-    <tr>
-      <td>Aluminium</td>
-      <td><input id="rhoAl" value="2700"></td>
-      <td><input id="eeAl" value="200"></td>
-    </tr>
-    <tr>
-      <td>Motor (assumed)</td>
-      <td class="small">Not needed</td>
-      <td><input id="eeMotor" value="70"></td>
-    </tr>
-    <tr>
-      <td>Adapter (assumed)</td>
-      <td class="small">Not needed</td>
-      <td><input id="eeAdapter" value="100"></td>
-    </tr>
-  </table>
-</div>
+# -----------------------------
+# 1) MATERIAL PROPERTIES
+# -----------------------------
+DENSITY_ACRYLIC = 1180        # kg/m^3
+EE_ACRYLIC = 100              # MJ/kg
 
-<div class="section">
-  <h2>Inputs (Editable)</h2>
-  <p class="small">All lengths in meters (m). Example: 4 cm = 0.04 m, 8 mm = 0.008 m</p>
+DENSITY_STEEL = 7850          # kg/m^3
+EE_STEEL = 25                 # MJ/kg
 
-  <h3>1) Acrylic Container</h3>
-  <table>
-    <tr><th>Part</th><th>L</th><th>B</th><th>Thickness</th></tr>
-    <tr>
-      <td>Base</td>
-      <td><input id="cBaseL" value="0.04"></td>
-      <td><input id="cBaseB" value="0.20"></td>
-      <td><input id="cThick" value="0.004"></td>
-    </tr>
-    <tr>
-      <td>Left/Right wall (each)</td>
-      <td><input id="cLRL" value="0.10"></td>
-      <td><input id="cLRB" value="0.04"></td>
-      <td><input id="cThick2" value="0.004"></td>
-    </tr>
-    <tr>
-      <td>Front/Back wall (each)</td>
-      <td><input id="cFBL" value="0.20"></td>
-      <td><input id="cFBB" value="0.10"></td>
-      <td><input id="cThick3" value="0.004"></td>
-    </tr>
-  </table>
+DENSITY_FOAM = 250            # kg/m^3 (assumed)
+EE_FOAM = 90                  # MJ/kg
 
-  <h3>2) Motors</h3>
-  <table>
-    <tr><th>Motor</th><th>Mass (kg)</th></tr>
-    <tr><td>100 RPM Gear Motor</td><td><input id="mMotor1" value="0.20"></td></tr>
-    <tr><td>Fan DC Motor (no gear)</td><td><input id="mMotor2" value="0.06"></td></tr>
-  </table>
+DENSITY_PLA = 1250            # kg/m^3
+EE_PLA = 55                   # MJ/kg
 
-  <h3>3) Adapters</h3>
-  <table>
-    <tr><th>Adapter</th><th>Mass (kg)</th></tr>
-    <tr><td>5V 2A</td><td><input id="mAd1" value="0.12"></td></tr>
-    <tr><td>12V 2A</td><td><input id="mAd2" value="0.18"></td></tr>
-  </table>
+DENSITY_AL = 2700             # kg/m^3
+EE_AL = 200                   # MJ/kg
 
-  <h3>4) Foam Board</h3>
-  <table>
-    <tr><th>Part</th><th>L</th><th>B</th><th>Thickness</th></tr>
-    <tr>
-      <td>Base</td>
-      <td><input id="fBaseL" value="0.30"></td>
-      <td><input id="fBaseB" value="0.35"></td>
-      <td><input id="fBaseT" value="0.008"></td>
-    </tr>
-    <tr>
-      <td>Frame strip width (assumed)</td>
-      <td colspan="3"><input id="frameStripW" value="0.08"> (m)</td>
-    </tr>
-    <tr>
-      <td>Frame size</td>
-      <td><input id="frameL" value="0.32"></td>
-      <td><input id="frameB" value="0.10"></td>
-      <td><input id="frameT" value="0.008"></td>
-    </tr>
-    <tr>
-      <td>Stand (each)</td>
-      <td><input id="standL" value="0.11"></td>
-      <td><input id="standB" value="0.08"></td>
-      <td><input id="standT" value="0.008"></td>
-    </tr>
-  </table>
+EE_MOTOR = 70                 # MJ/kg (assumed for DC motors)
+EE_ADAPTER = 100              # MJ/kg (assumed for adapters)
 
-  <h3>5) Gears (PLA)</h3>
-  <table>
-    <tr><th>Gear</th><th>Diameter (m)</th><th>Thickness (m)</th><th>Solid factor</th></tr>
-    <tr>
-      <td>Small Gear</td>
-      <td><input id="gSmallD" value="0.08"></td>
-      <td><input id="gT" value="0.005"></td>
-      <td><input id="gSolid" value="0.70"></td>
-    </tr>
-    <tr>
-      <td>Big Gear</td>
-      <td><input id="gBigD" value="0.1176"></td>
-      <td><input id="gT2" value="0.005"></td>
-      <td><input id="gSolid2" value="0.70"></td>
-    </tr>
-  </table>
 
-  <h3>6) Wand (PLA)</h3>
-  <table>
-    <tr><th>Parameter</th><th>Value</th></tr>
-    <tr><td>No. of arms</td><td><input id="wArms" value="6"></td></tr>
-    <tr><td>Arm length (m)</td><td><input id="wArmL" value="0.07"></td></tr>
-    <tr><td>Arm width (m)</td><td><input id="wArmW" value="0.01"></td></tr>
-    <tr><td>Thickness (m)</td><td><input id="wT" value="0.005"></td></tr>
-    <tr><td>Ring radius (m)</td><td><input id="wRingR" value="0.02"></td></tr>
-    <tr><td>Ring band width (m)</td><td><input id="wBand" value="0.003"></td></tr>
-  </table>
+# -----------------------------
+# Helper function for printing
+# -----------------------------
+def print_component(name, mass, ee, energy):
+    print(f"{name:<35} | mass = {mass:>7.4f} kg | EE = {ee:>6} MJ/kg | Energy = {energy:>7.3f} MJ")
 
-  <h3>7) Aluminium Shaft</h3>
-  <table>
-    <tr><th>Length (m)</th><th>Diameter (m)</th></tr>
-    <tr>
-      <td><input id="sL" value="0.07"></td>
-      <td><input id="sD" value="0.008"></td>
-    </tr>
-  </table>
 
-</div>
+# -----------------------------
+# 2) ACRYLIC CONTAINER
+# -----------------------------
+# Thickness t = 4 mm
+t_acrylic = 0.004
 
-<button class="btn" onclick="calculate()">Calculate Total Energy</button>
+# Base: 4 cm x 20 cm x 4mm
+V_base = 0.04 * 0.20 * t_acrylic
 
-<div class="section">
-  <h2>Results</h2>
-  <table id="resultTable">
-    <tr><th>Component</th><th>Mass (kg)</th><th>EE (MJ/kg)</th><th>Energy (MJ)</th></tr>
-  </table>
+# Left & right walls: each 10 cm x 4 cm x 4mm (2 walls)
+V_LR = 2 * (0.10 * 0.04 * t_acrylic)
 
-  <div class="totalBox" id="totalBox">Total Embodied Energy: -- MJ</div>
-</div>
+# Front & back walls: each 20 cm x 10 cm x 4mm (2 walls)
+V_FB = 2 * (0.20 * 0.10 * t_acrylic)
 
-<script>
-function num(id){ return parseFloat(document.getElementById(id).value); }
+V_container_total = V_base + V_LR + V_FB
+m_container = DENSITY_ACRYLIC * V_container_total
+E_container = m_container * EE_ACRYLIC
 
-function addRow(table, name, mass, ee, energy){
-  const row = table.insertRow(-1);
-  row.insertCell(0).innerText = name;
-  row.insertCell(1).innerText = mass.toFixed(4);
-  row.insertCell(2).innerText = ee.toFixed(2);
-  row.insertCell(3).innerText = energy.toFixed(3);
-}
 
-function calculate(){
-  const table = document.getElementById("resultTable");
-  table.innerHTML = "<tr><th>Component</th><th>Mass (kg)</th><th>EE (MJ/kg)</th><th>Energy (MJ)</th></tr>";
+# -----------------------------
+# 3) L-CLAMPS + NUTS + BOLTS (Steel)
+# -----------------------------
+# Clamp assumptions:
+# Steel strip width = 20 mm, thickness = 4 mm
+w_strip = 0.02
+t_strip = 0.004
 
-  // constants
-  const rhoA = num("rhoAcrylic"), eeA = num("eeAcrylic");
-  const rhoS = num("rhoSteel"), eeS = num("eeSteel");
-  const rhoF = num("rhoFoam"), eeF = num("eeFoam");
-  const rhoPLA = num("rhoPLA"), eePLA = num("eePLA");
-  const rhoAl = num("rhoAl"), eeAl = num("eeAl");
-  const eeMotor = num("eeMotor");
-  const eeAdapter = num("eeAdapter");
+# 1-inch L clamps (4 pcs): each has 2 legs of 1 inch
+leg_1in = 0.0254
+length_1in = 2 * leg_1in
+V_1in_one = length_1in * w_strip * t_strip
+m_1in_total = 4 * (V_1in_one * DENSITY_STEEL)
+E_1in_total = m_1in_total * EE_STEEL
 
-  let totalEnergy = 0;
+# 2-inch L clamps (2 pcs): each has 2 legs of 2 inch
+leg_2in = 0.0508
+length_2in = 2 * leg_2in
+V_2in_one = length_2in * w_strip * t_strip
+m_2in_total = 2 * (V_2in_one * DENSITY_STEEL)
+E_2in_total = m_2in_total * EE_STEEL
 
-  // 1) Acrylic container volume
-  const Vbase = num("cBaseL") * num("cBaseB") * num("cThick");
-  const VLR = 2 * (num("cLRL") * num("cLRB") * num("cThick2"));
-  const VFB = 2 * (num("cFBL") * num("cFBB") * num("cThick3"));
-  const Vcontainer = Vbase + VLR + VFB;
+# Bolts (24 bolts): assume 2 g each
+m_bolts = 24 * 0.002
+E_bolts = m_bolts * EE_STEEL
 
-  const mContainer = rhoA * Vcontainer;
-  const eContainer = mContainer * eeA;
-  addRow(table, "Acrylic Container", mContainer, eeA, eContainer);
-  totalEnergy += eContainer;
+# Nuts (24 nuts): assume 0.5 g each
+m_nuts = 24 * 0.0005
+E_nuts = m_nuts * EE_STEEL
 
-  // 2) Motors
-  const mMotor1 = num("mMotor1"), mMotor2 = num("mMotor2");
-  const eMotor1 = mMotor1 * eeMotor;
-  const eMotor2 = mMotor2 * eeMotor;
-  addRow(table, "Motor 1 (100 RPM Gear)", mMotor1, eeMotor, eMotor1);
-  addRow(table, "Motor 2 (Fan DC)", mMotor2, eeMotor, eMotor2);
-  totalEnergy += (eMotor1 + eMotor2);
+m_clamps_total = m_1in_total + m_2in_total + m_bolts + m_nuts
+E_clamps_total = E_1in_total + E_2in_total + E_bolts + E_nuts
 
-  // 3) Adapters
-  const mAd1 = num("mAd1"), mAd2 = num("mAd2");
-  const eAd1 = mAd1 * eeAdapter;
-  const eAd2 = mAd2 * eeAdapter;
-  addRow(table, "Adapter 5V 2A", mAd1, eeAdapter, eAd1);
-  addRow(table, "Adapter 12V 2A", mAd2, eeAdapter, eAd2);
-  totalEnergy += (eAd1 + eAd2);
 
-  // 4) Foam board
-  const VfBase = num("fBaseL") * num("fBaseB") * num("fBaseT");
-  const mfBase = rhoF * VfBase;
-  const efBase = mfBase * eeF;
-  addRow(table, "Foam Base", mfBase, eeF, efBase);
-  totalEnergy += efBase;
+# -----------------------------
+# 4) FOAM BOARD BASE + FRAME + STANDS
+# -----------------------------
+# Base: 30cm x 35cm x 8mm
+V_foam_base = 0.30 * 0.35 * 0.008
+m_foam_base = DENSITY_FOAM * V_foam_base
+E_foam_base = m_foam_base * EE_FOAM
 
-  const Pframe = 2 * (num("frameL") + num("frameB"));
-  const Aframe = num("frameStripW") * num("frameT");
-  const VfFrame = Aframe * Pframe;
-  const mfFrame = rhoF * VfFrame;
-  const efFrame = mfFrame * eeF;
-  addRow(table, "Foam Frame", mfFrame, eeF, efFrame);
-  totalEnergy += efFrame;
+# Frame: length 32cm, breadth 10cm, thickness 8mm
+# Assume strip width = 8cm (0.08m) [as discussed]
+frame_w = 0.08
+frame_t = 0.008
+L_frame = 0.32
+B_frame = 0.10
+P_frame = 2 * (L_frame + B_frame)  # perimeter
+A_frame = frame_w * frame_t
+V_foam_frame = A_frame * P_frame
+m_foam_frame = DENSITY_FOAM * V_foam_frame
+E_foam_frame = m_foam_frame * EE_FOAM
 
-  const Vstand = num("standL") * num("standB") * num("standT");
-  const V2stands = 2 * Vstand;
-  const mStands = rhoF * V2stands;
-  const eStands = mStands * eeF;
-  addRow(table, "Foam Stands (2)", mStands, eeF, eStands);
-  totalEnergy += eStands;
+# Two stands: each 11cm x 8cm x 8mm
+V_one_stand = 0.11 * 0.08 * 0.008
+V_two_stands = 2 * V_one_stand
+m_two_stands = DENSITY_FOAM * V_two_stands
+E_two_stands = m_two_stands * EE_FOAM
 
-  // 5) Gears
-  const tG = num("gT");
-  const solid1 = num("gSolid"), solid2 = num("gSolid2");
-  const Vsmall = Math.PI * Math.pow(num("gSmallD")/2, 2) * tG * solid1;
-  const Vbig = Math.PI * Math.pow(num("gBigD")/2, 2) * num("gT2") * solid2;
+m_foam_total = m_foam_base + m_foam_frame + m_two_stands
+E_foam_total = E_foam_base + E_foam_frame + E_two_stands
 
-  const mSmall = rhoPLA * Vsmall;
-  const eSmall = mSmall * eePLA;
-  const mBig = rhoPLA * Vbig;
-  const eBig = mBig * eePLA;
 
-  addRow(table, "Small Gear (PLA)", mSmall, eePLA, eSmall);
-  addRow(table, "Big Gear (PLA)", mBig, eePLA, eBig);
-  totalEnergy += (eSmall + eBig);
+# -----------------------------
+# 5) GEARS (PLA) — from photo estimates
+# -----------------------------
+# Assume thickness = 5mm
+t_gear = 0.005
 
-  // 6) Wand
-  const arms = num("wArms");
-  const Varm = arms * (num("wArmL") * num("wArmW") * num("wT"));
-  const Cring = 2 * Math.PI * num("wRingR");
-  const Aring = num("wBand") * num("wT");
-  const Vring = arms * (Cring * Aring);
-  const Vwand = Varm + Vring;
-  const mwand = rhoPLA * Vwand;
-  const ewand = mwand * eePLA;
+# Small gear dia = 8cm; Big gear dia = 11.8cm
+D_small = 0.08
+D_big = 0.1176
 
-  addRow(table, "Wand (PLA)", mwand, eePLA, ewand);
-  totalEnergy += ewand;
+# hole correction: 70% solid
+solid_factor = 0.7
 
-  // 7) Aluminium shaft
-  const r = num("sD")/2;
-  const Vshaft = Math.PI * r * r * num("sL");
-  const mshaft = rhoAl * Vshaft;
-  const eshaft = mshaft * eeAl;
+V_small = math.pi * (D_small / 2)**2 * t_gear
+V_small_eff = solid_factor * V_small
+m_small = DENSITY_PLA * V_small_eff
+E_small = m_small * EE_PLA
 
-  addRow(table, "Aluminium Shaft", mshaft, eeAl, eshaft);
-  totalEnergy += eshaft;
+V_big = math.pi * (D_big / 2)**2 * t_gear
+V_big_eff = solid_factor * V_big
+m_big = DENSITY_PLA * V_big_eff
+E_big = m_big * EE_PLA
 
-  document.getElementById("totalBox").innerText =
-    "Total Embodied Energy: " + totalEnergy.toFixed(3) + " MJ";
-}
-</script>
+m_gears_total = m_small + m_big
+E_gears_total = E_small + E_big
 
-</body>
-</html>
+
+# -----------------------------
+# 6) WAND (PLA) — from drawing
+# -----------------------------
+# Drawing: 6 arms, arm length 70mm, ring radius 20mm
+arms = 6
+L_arm = 0.07
+w_arm = 0.01          # assumed arm width 10mm
+t_wand = 0.005        # assumed thickness 5mm
+
+# Arms volume
+V_arm_one = L_arm * w_arm * t_wand
+V_arms = arms * V_arm_one
+
+# Rings
+r_ring = 0.02
+band_width = 0.003    # assumed 3mm
+C_ring = 2 * math.pi * r_ring
+A_ring = band_width * t_wand
+V_ring_one = C_ring * A_ring
+V_rings = arms * V_ring_one
+
+V_wand = V_arms + V_rings
+m_wand = DENSITY_PLA * V_wand
+E_wand = m_wand * EE_PLA
+
+
+# -----------------------------
+# 7) MOTORS
+# -----------------------------
+# Wand motor (100 RPM gear motor): assumed 0.20 kg
+m_motor_wand = 0.20
+E_motor_wand = m_motor_wand * EE_MOTOR
+
+# Fan motor (non-geared): assumed 0.06 kg
+m_motor_fan = 0.06
+E_motor_fan = m_motor_fan * EE_MOTOR
+
+m_motors_total = m_motor_wand + m_motor_fan
+E_motors_total = E_motor_wand + E_motor_fan
+
+
+# -----------------------------
+# 8) ADAPTERS
+# -----------------------------
+# 5V 2A adapter: assumed 0.12 kg
+m_adapter_5V = 0.12
+E_adapter_5V = m_adapter_5V * EE_ADAPTER
+
+# 12V 2A adapter: assumed 0.18 kg
+m_adapter_12V = 0.18
+E_adapter_12V = m_adapter_12V * EE_ADAPTER
+
+m_adapters_total = m_adapter_5V + m_adapter_12V
+E_adapters_total = E_adapter_5V + E_adapter_12V
+
+
+# -----------------------------
+# 9) ALUMINIUM SHAFT
+# -----------------------------
+L_shaft = 0.07
+d_shaft = 0.008
+r_shaft = d_shaft / 2
+
+V_shaft = math.pi * r_shaft**2 * L_shaft
+m_shaft = DENSITY_AL * V_shaft
+E_shaft = m_shaft * EE_AL
+
+
+# -----------------------------
+# 10) TOTAL ENERGY
+# -----------------------------
+TOTAL_ENERGY = (
+    E_container +
+    E_clamps_total +
+    E_foam_total +
+    E_gears_total +
+    E_wand +
+    E_motors_total +
+    E_adapters_total +
+    E_shaft
+)
+
+# -----------------------------
+# PRINT RESULTS
+# -----------------------------
+print("\n========== EMBODIED ENERGY REPORT ==========\n")
+
+print_component("Acrylic container", m_container, EE_ACRYLIC, E_container)
+
+print_component("L-clamps + nuts + bolts (total)", m_clamps_total, EE_STEEL, E_clamps_total)
+
+print_component("Foam board base", m_foam_base, EE_FOAM, E_foam_base)
+print_component("Foam frame", m_foam_frame, EE_FOAM, E_foam_frame)
+print_component("Foam stands (2)", m_two_stands, EE_FOAM, E_two_stands)
+print_component("Foam total", m_foam_total, EE_FOAM, E_foam_total)
+
+print_component("Small gear (PLA)", m_small, EE_PLA, E_small)
+print_component("Big gear (PLA)", m_big, EE_PLA, E_big)
+print_component("Gears total", m_gears_total, EE_PLA, E_gears_total)
+
+print_component("Wand (PLA)", m_wand, EE_PLA, E_wand)
+
+print_component("Motor wand (100RPM gear)", m_motor_wand, EE_MOTOR, E_motor_wand)
+print_component("Motor fan (non-geared)", m_motor_fan, EE_MOTOR, E_motor_fan)
+print_component("Motors total", m_motors_total, EE_MOTOR, E_motors_total)
+
+print_component("5V 2A adapter", m_adapter_5V, EE_ADAPTER, E_adapter_5V)
+print_component("12V 2A adapter", m_adapter_12V, EE_ADAPTER, E_adapter_12V)
+print_component("Adapters total", m_adapters_total, EE_ADAPTER, E_adapters_total)
+
+print_component("Aluminium shaft", m_shaft, EE_AL, E_shaft)
+
+print("\n--------------------------------------------")
+print(f"TOTAL EMBODIED ENERGY = {TOTAL_ENERGY:.3f} MJ")
+print("--------------------------------------------\n")
