@@ -1,6 +1,5 @@
 # Motion and Adaption Selection  
-Bubble Machine Prototype – Computation Sheet  
-Author: Srujan A M P  
+Bubble Machine Prototype 
 
 ---
 
