@@ -1,5 +1,5 @@
  TEAM:01 
-
+Author: Nikheel h
 <h3> Need statement: Automatic Bubble Blowing Machine</h3>
 3.1 QUESTION AND ANSWER
 <table border="1" cellpadding="5">
