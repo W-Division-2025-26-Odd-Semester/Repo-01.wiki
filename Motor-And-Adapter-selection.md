@@ -1,11 +1,11 @@
-# Motion and Adaption Selection  
+# Motor and Adaption Selection  
 Bubble Machine Prototype 
 
 ---
 
 ## 1. Mass Calculations
 
-### 1.1 Mass of Gear (10 Teeth Gear)
+### 1.1 Mass of Gear (34 Teeth Gear)
 Diameter = 4 cm  
 Height = 1 cm  
 Radius = 2 cm  
@@ -20,7 +20,7 @@ m = 12.568 × 1.7 = 21.365 g
 
 ---
 
-### 1.2 Mass of Gear (20 Teeth)
+### 1.2 Mass of Gear (56 Teeth)
 Diameter = 8 cm  
 Height = 1 cm  
 Radius = 4 cm  
