@@ -68,7 +68,7 @@ Gear (56T)
 Shaft (Aluminium)
 Wand
 Detergent Container
-End of Computation Sheet
+
 394.081
 1.1310
 31.450
