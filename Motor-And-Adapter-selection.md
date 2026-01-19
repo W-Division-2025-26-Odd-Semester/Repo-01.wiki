@@ -57,8 +57,8 @@ Motor running current = 300 mA
 Safety factor = 1.2
 Required current: I = 300 × 1.2 = 360 mA
 Recommended Adapter: 12V 1A or 12V 2A Adapter (or 5V depending on motor)
-Summary Table
-Component
+# # Summary Table
+# Component
 Volume (cm³)
 Gear (34T)
 145.267
